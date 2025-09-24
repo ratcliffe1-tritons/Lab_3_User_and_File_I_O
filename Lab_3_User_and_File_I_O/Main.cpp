@@ -26,5 +26,8 @@ int main()
 
 	inFile.close();
 
+	int number3;
+	std::cin
+
 	return 0;
 }
