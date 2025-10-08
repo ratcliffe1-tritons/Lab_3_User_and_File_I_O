@@ -3,7 +3,7 @@ Jack Ratcliffe
 C++ 2025
 Due Date: 10/09/2025
 Lab 3: User and File I/O
-Description: Calculating the mean and population standard deviation of a set of 4 intergers
+Description: Calculating the mean and population standard deviation of a set of 4 intergers and 4 inputed intergers
 */
 
 #include <iostream>
@@ -11,7 +11,6 @@ Description: Calculating the mean and population standard deviation of a set of 
 #include <cmath> // For sqrt and pow functions
 
 // Function declarations
-
 float mean(int number_, int number2_, int number3_, int number4_);
 float popStdDev(int number_, int number2_, int number3_, int number4_);
 
@@ -26,30 +25,54 @@ int main()
 	// Read the first interger from the file
 	inFile >> number;
 	// Display the first interger read from the file
-	std::cout << "The first interger read from the file is: " << number << std::endl;
+	std::cout << "The 1st interger read from the file is: " << number << std::endl;
 	
 	int number2;
 	inFile >> number2;
-	std::cout << "The second interger read from the file is: " << number2 << std::endl;
+	std::cout << "The 2nd interger read from the file is: " << number2 << std::endl;
+
+	int number3;
+	inFile >> number3;
+	std::cout << "The 3rd interger read from the file is: " << number3 << std::endl;
+
+	int number4;
+	inFile >> number4;
+	std::cout << "The 4th interger read from the file is: " << number4 << std::endl;
 
 	// Close the file
 	inFile.close();
 		
-	
-	int number3;
+	// Print a blank line for neatness
+	std::cout << std::endl;
+	// Display the outputs of the calculations of the mean and population standard deviation of the intergers
+	std::cout << "The mean of the four intergers is: " << mean(number, number2, number3, number4) << std::endl;
+	std::cout << "The population standard deviation of the four intergers is: " << popStdDev(number, number2, number3, number4) << std::endl;
+	std::cout << std::endl;
+
+	int number2_1;
 	// Prompt the user to input the 3rd interger
-	std::cout << "Input 3rd interger and press enter: " << std::endl;
+	std::cout << "Input 1st interger and press enter: " << std::endl;
 	// Allows the user to input the next interger
-	std::cin >> number3;
-	// Display the third interger inputed by the user
-	std::cout << "The third interger read from the file is: " << number3 << std::endl;
+	std::cin >> number2_1;
+	// Display the interger inputed by the user
+	std::cout << "The 1st interger read from the file is: " << number2_1 << std::endl;
 
-	int number4;
+	int number2_2;
+	std::cout << "Input 2nd interger and press enter: " << std::endl;
+	std::cin >> number2_2;
+	std::cout << "The 2nd interger read from the file is: " << number2_2 << std::endl;
+
+	int number2_3;
+	std::cout << "Input 3rd interger and press enter: " << std::endl;
+	std::cin >> number2_3;
+	std::cout << "The 3rd interger read from the file is: " << number2_3 << std::endl;
+
+	int number2_4;
 	std::cout << "Input 4th interger and press enter: " << std::endl;
-	std::cin >> number4;
-	std::cout << "The fourth interger read from the file is: " << number4 << std::endl;
+	std::cin >> number2_4;
+	std::cout << "The 4th interger read from the file is: " << number2_4 << std::endl;
 
-	// Create an ofstream object to write to a file
+	// An ofstream object to write to a file
 	std::ofstream outFile;
 	// Open the file
 	outFile.open("outMeanStd.dat");
@@ -57,28 +80,28 @@ int main()
 	// Write the outputs of the calculations of the mean and population standard deviation to the file
 	outFile << "The mean of the four intergers is: " << mean(number, number2, number3, number4) << std::endl;
 	outFile << "The population standard deviation of the four intergers is: " << popStdDev(number, number2, number3, number4) << std::endl;
-
+	outFile << "The mean of the four inputed intergers is: " << mean(number2_1, number2_2, number2_3, number2_4) << std::endl;
+	outFile << "The population standard deviation of the four inputed intergers is: " << popStdDev(number2_1, number2_2, number2_3, number2_4) << std::endl;
 	// Close the file
 	outFile.close();
 
-	// Print a blank line for neatness
 	std::cout << std::endl;
-	// Display the outputs of the calculations of the mean and population standard deviation
-	std::cout << "The mean of the four intergers is: " << mean(number, number2, number3, number4) << std::endl;
-	std::cout << "The population standard deviation of the four intergers is: " << popStdDev(number, number2, number3, number4) << std::endl;
+	// Display the outputs of the calculations of the mean and population standard deviation of the inputed intergers
+	std::cout << "The mean of the four inputed intergers is: " << mean(number2_1, number2_2, number2_3, number2_4) << std::endl;
+	std::cout << "The population standard deviation of the four inputed intergers is: " << popStdDev(number2_1, number2_2, number2_3, number2_4) << std::endl;
 
 	return 0;
 }
 
-// Calculate the mean of four intergers
+// Calculate the mean of four intergers and inputed intergers
 float mean(int number_, int number2_, int number3_, int number4_)
 {
-	return (number_ + number2_ + number3_ + number4_) / 4.0;
+	return (number_ + number2_ + number3_ + number4_) / 4.0f;
 }
 
-// Calculate the population standard deviation of four intergers
+// Calculate the population standard deviation of four intergers and inputed intergers
 float popStdDev(int number_, int number2_, int number3_, int number4_)
 {
     float m = mean(number_, number2_, number3_, number4_);
-    return sqrt((pow(number_ - m, 2) + pow(number2_ - m, 2) + pow(number3_ - m, 2) + pow(number4_ - m, 2)) / 4.0);
+    return sqrt((pow(number_ - m, 2) + pow(number2_ - m, 2) + pow(number3_ - m, 2) + pow(number4_ - m, 2)) / 4.0f);
 }
